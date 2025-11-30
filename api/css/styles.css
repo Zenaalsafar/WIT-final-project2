@@ -1,0 +1,498 @@
+body {
+  background-color: rgb(231, 227, 244);
+  margin: 0;
+  padding: 0;
+}
+
+/* The navigation bar styling*/
+
+/* this is the menu when the hamburger is clicked*/
+header .off-screen-menu {
+  background-color: rgb(94, 73, 158);
+  height: 100vh;
+  width: 100%;
+  max-width: 450px;
+  position: fixed;
+  /*when the menu is clicked it is displayed regardless of what is on the page*/
+  top: 0;
+  left: -450px;
+  /* this is to hide the menu when it is not clicked on*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 2.5rem;
+  transition: 0.3s ease;
+}
+
+header .off-screen-menu.active {
+  left: 0;
+}
+
+header nav {
+  padding: 7px 15px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: rgb(94, 73, 158);
+}
+
+header nav .logo {
+  margin-left: 45%;
+  /*  to make my logo go to the middle. I am not ure why the justify content is not working for the divs on the nav bar*/
+}
+
+@media (max-width: 900px) {
+  header nav .logo {
+    margin-left: 40%;
+  }
+  .aboutMain {
+    display: flex;
+    flex-direction: column;
+  }
+  .aboutMain .aboutpic img {
+    padding-top: 25px;
+    box-shadow: none;
+    width: 600px;
+    height: 600px;
+  }
+}
+
+@media (max-width: 800px) {
+  header nav .logo {
+    margin-left: 35%;
+  }
+}
+
+@media (max-width: 720px) {
+  header nav .logo {
+    margin-left: 30%;
+  }
+  .aboutMain .aboutpic img {
+    padding-top: 25px;
+    box-shadow: none;
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* is there a way to make this media style gradual?*/
+
+header nav .logo img {
+  border-radius: 50%;
+  height: 70px;
+  width: 70px;
+  box-shadow: 0 0 5px white;
+}
+
+header nav .logo img:hover {
+  box-shadow: 0 0 10px white;
+}
+
+header nav .ham-menu {
+  height: 50px;
+  width: 50px;
+  position: relative;
+}
+
+header nav .ham-menu:hover {
+  transform: translate(0, -2px);
+}
+
+header nav .ham-menu span {
+  background-color: rgb(231, 227, 244);
+  height: 5px;
+  width: 100%;
+  border-radius: 25px;
+  position: absolute;
+  /*without this position the spans do not show up. This makes it show regardless of otehr elements*/
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.3s ease;
+}
+
+header nav .ham-menu span:nth-child(1) {
+  top: 25%;
+}
+
+header nav .ham-menu span:nth-child(3) {
+  top: 75%;
+}
+
+/*this is to make the menu turn from three lines to an x when it opens*/
+header nav .ham-menu.active span:nth-child(1) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+header nav .ham-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+
+header nav .ham-menu.active span:nth-child(3) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+header ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-right: 100px;
+}
+
+header ul li {
+  color: rgb(231, 227, 244);
+}
+
+header nav .symbols {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  margin-left: auto;
+  /* to make my logo go to the right*/
+}
+
+header nav .symbols span {
+  color: rgb(231, 227, 244);
+}
+
+header nav .symbols li {
+  padding: 0 10px;
+  color: rgb(231, 227, 244);
+}
+
+header nav .symbols li:hover {
+  transform: translate(0, -2px);
+}
+
+/* All links in the website*/
+
+a {
+  text-decoration: none;
+  color: rgb(231, 227, 244);
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 5%;
+  text-underline-offset: 7px;
+}
+
+/*All sale banners/tags*/
+
+.saleover100 {
+  background-color: rgb(207, 199, 231);
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 5px;
+  color: rgb(94, 73, 158);
+}
+
+/*All footers*/
+
+.pbfooter {
+  padding: 50px;
+}
+
+footer {
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  background-color: rgb(94, 73, 158);
+  color: rgb(231, 227, 244);
+}
+
+footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+}
+
+footer .socialMedia {
+  padding: 0;
+  margin: 0;
+}
+
+footer p {
+  padding: 0;
+  margin: 0;
+}
+
+footer .socialMedia i {
+  color: rgb(231, 227, 244);
+  padding-right: 10px;
+}
+
+footer .socialMedia i:hover {
+  transform: translate(0, -2px);
+}
+
+footer .costumerService p:hover {
+  text-decoration: underline;
+}
+
+/*The index main page*/
+
+.homemain {
+  background-image: url(../images/homepage.jpg);
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  padding: 100px;
+}
+
+/*maybe have a cropped picture just for the smaller screen*/
+
+@media (max-width: 720px) {
+  body main .homemain {
+    background-image: url(../images/homepage2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .homemain h1,
+  .homemain h1 span {
+    background-color: rgb(204, 194, 235);
+    padding: 1px;
+    line-height: 1.5;
+    border-radius: 10px;
+  }
+  .homemain p {
+    font-weight: 600;
+    background-color: rgb(204, 194, 235);
+    padding: 1px;
+    line-height: 1.5;
+    border-radius: 10px;
+  }
+}
+
+.homemain h1 span {
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  color: rgb(62, 45, 114);
+}
+
+.homemain h1 {
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+.homemain p {
+  font-weight: 600;
+}
+
+/*all paragraphs*/
+
+p {
+  line-height: 1.5;
+  font-size: larger;
+}
+
+/*buttons in all jewelry and fav tabs in the featured section in index page*/
+
+.btnbuy {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding-left: 30px;
+}
+
+/*All and any button*/
+
+input {
+  font-size: 0.8rem;
+  outline: none;
+  border: none;
+  font-weight: 900;
+  background-color: rgb(94, 73, 158);
+  color: rgb(231, 227, 244);
+  border-radius: 2px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+input:hover {
+  background-color: rgb(231, 227, 244);
+  color: rgb(94, 73, 158);
+  transform: translate(0, -2px);
+  border: solid rgb(94, 73, 158);
+  font-size: medium;
+}
+
+/*all hearts*/
+
+.heart-toggle {
+  color: rgb(94, 73, 158);
+  /* Initial color for the outlined heart */
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+.heart-toggle.liked {
+  color: rgb(94, 73, 158);
+  /* Color when the heart is filled */
+}
+
+/*styling for the images in all main pages with products*/
+
+.row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+/* this is the featured products*/
+
+.product {
+  cursor: pointer;
+  margin: 1rem;
+  background-color: rgb(179, 164, 224);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.product img {
+  transition: 0.3s all;
+}
+
+.product:hover img {
+  opacity: 0.7;
+}
+
+/* featured line and all top lines in bracelt, earrings, and necklaces*/
+
+.featured h2 {
+  color: rgb(62, 45, 114);
+}
+
+.featured hr {
+  background-color: blueviolet;
+  border: none;
+  height: 4px;
+  border-radius: 5px;
+  width: 100px;
+}
+
+/*styling cart table*/
+
+#cart-container {
+  overflow: auto;
+}
+
+#cart-container table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  white-space: normal;
+}
+
+#cart-container table thead {
+  font-weight: 700;
+}
+
+#cart-container table thead td {
+  background-color: rgb(94, 73, 158);
+  color: rgb(231, 227, 244);
+  border: solid rgb(201, 189, 238);
+  padding: 6px 7px;
+}
+
+#cart-container table tbody .trashCan {
+  color: rgb(94, 73, 158);
+}
+
+#cart-container table td {
+  border: solid rgb(201, 189, 238);
+  text-align: center;
+}
+
+#cart-container table td:nth-child(1) {
+  width: 50px;
+}
+
+#cart-container table td:nth-child(2),
+#cart-container table td:nth-child(5),
+#cart-container table td:nth-child(3) {
+  width: 150px;
+}
+
+#cart-container table td:nth-child(4),
+#cart-container table td:nth-child(6),
+#cart-container table td:nth-child(7) {
+  width: 100px;
+}
+
+#cart-container table tbody td img {
+  width: 50%;
+  height: 50%;
+  object-fit: cover;
+}
+
+#cart-container table tbody td .quanspan input:nth-child(2) {
+  display: inline-block;
+  cursor: pointer;
+  width: 50px;
+}
+
+#cart-container table tbody td .quanspan input:nth-child(3) {
+  display: inline-block;
+  cursor: pointer;
+  width: 80px;
+  margin-left: 5px;
+}
+
+#cart-container .cartItem:nth-child(even) {
+  background-color: rgb(220, 213, 243);
+}
+
+/*the bottom part*/
+
+#cart-total > div {
+  border: solid rgb(201, 189, 238);
+}
+
+#cart-total > div > div {
+  padding: 0 12px;
+}
+
+#cart-total h5 {
+  background-color: rgb(94, 73, 158);
+  color: rgb(231, 227, 244);
+  padding: 15px;
+  height: 50px;
+}
+
+#cart-total .Totalbtn {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 5px 12px 12px 0;
+}
+
+.display_message {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(94, 73, 158);
+  color: rgb(231, 227, 244);
+  padding: 20px;
+}
+
+.display_message i {
+  cursor: pointer;
+}
